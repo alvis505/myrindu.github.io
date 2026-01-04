@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just One Question 💌</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="card">
+    <h1>Ginting Suka, Rindu Rifa Apriliani Syahniza</h1>
+    <p><b>Will you be my girlfriend?</b></p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES ❤️</button>
+      <button id="noBtn">NO</button>
+    </div>
+  </div>
+
+
+  <!-- POPUP NO -->
+  <div class="popup" id="noPopup">
+    <div class="popup-content">
+      <h2>😳 Oops!</h2>
+      <p id="popupMessage">
+        <!-- GANTI PESAN DI SINI NANTI -->
+        Ngejar banget?
+        Menolak Tuan Muda? Ah, pikirkan lagi nyet!
+      </p>
+      <button id="closePopup">klik untuk mengulang 💗</button>
+    </div>
+  </div>
+
+  <!-- POPUP YES -->
+<div class="popup" id="yesPopup">
+  <div class="popup-content">
+    <img src="img/piggy.jpg" alt="Happy" class="popup-img">
+    <h2>💖 Yeay!</h2>
+    <p>
+      I know u will answer <b>YES</b>, Sorry for making you wait for this moment 🥹💗  
+      I promise I'll do my best for you, always.
+    </p>
+    <button id="goWhatsapp">click this</button>
+  </div>
+</div>
+
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const popup = document.getElementById("noPopup");
+    const closePopup = document.getElementById("closePopup");
+    const container = document.querySelector(".buttons");
+
+    // Tombol NO bergerak random (playful)
+    noBtn.addEventListener("mouseover", () => {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width;
+      const maxY = containerRect.height - btnRect.height;
+
+      const minY = 70; // 👈 JARAK AMAN DARI TOMBOL YES
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    // Jika NO kepencet → popup lucu
+    noBtn.addEventListener("click", () => {
+      popup.classList.add("show");
+    });
+
+    // Tutup popup
+    closePopup.addEventListener("click", () => {
+    location.reload();
+  });
+
+///yes popup massage
+   const yesPopup = document.getElementById("yesPopup");
+const goWhatsapp = document.getElementById("goWhatsapp");
+
+yesBtn.addEventListener("click", () => {
+  yesPopup.classList.add("show");
+});
+
+///whatsapp
+goWhatsapp.addEventListener("click", () => {
+  const phoneNumber = "6281316511267"; // tetap
+  const message = encodeURIComponent(
+    "Tuan Muda Yang Mulia Alvis Paling Ganteng, Aku siap jadi babu kamu! 💖😊"
+  );
+  window.location.href = `https://wa.me/${phoneNumber}?text=${message}`;
+});
+
+
+  </script>
+
+</body>
+</html>
