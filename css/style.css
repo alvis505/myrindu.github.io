@@ -11,6 +11,9 @@
       justify-content: center;
       align-items: center;
       background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+      background-image: url(../img/bg.jpg);
+      background-size: cover;
+      background-position: center;
     }
 
     .card {
@@ -35,12 +38,13 @@
 
 
     h1 {
-      color: #ff4d88;
+      color: #f2145e;
       margin-bottom: 10px;
+      font-family: 'Times New Roman', Times, serif;
     }
 
     p {
-      color: #555;
+      color: #b70000b2;
       margin-bottom: 30px;
     }
 
